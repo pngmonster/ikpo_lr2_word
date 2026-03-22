@@ -1,0 +1,120 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="WordLabUI.Views.MainWindow"
+        Title="Генератор документов Word"
+        Width="500" Height="450"
+        WindowStartupLocation="CenterScreen">
+    
+    <StackPanel Margin="20" Spacing="15">
+        
+        <!-- Заголовок -->
+        <TextBlock Text="Создание документов Word"
+                   FontSize="18"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,10"/>
+        
+        <!-- Диапазон вычислений -->
+        <Border BorderBrush="#ccc" BorderThickness="1" Padding="10" CornerRadius="5">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Диапазон вычислений функции" 
+                           FontWeight="Bold"
+                           FontSize="14"/>
+                
+                <Grid ColumnDefinitions="*,Auto,*,Auto,*">
+                    <!-- Начало -->
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Начало:" Margin="0,0,0,3"/>
+                        <TextBox x:Name="StartBox" Text="0" Width="80"/>
+                    </StackPanel>
+                    
+                    <TextBlock Grid.Column="1" Text=" — " VerticalAlignment="Center" Margin="5,15,5,0"/>
+                    
+                    <!-- Конец -->
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Конец:" Margin="0,0,0,3"/>
+                        <TextBox x:Name="EndBox" Text="10" Width="80"/>
+                    </StackPanel>
+                    
+                    <TextBlock Grid.Column="3" Text=" шаг " VerticalAlignment="Center" Margin="5,15,5,0"/>
+                    
+                    <!-- Шаг -->
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Шаг:" Margin="0,0,0,3"/>
+                        <TextBox x:Name="StepBox" Text="1" Width="80"/>
+                    </StackPanel>
+                </Grid>
+                
+                <TextBlock Text="Функция: f(x,y,z) = 3x² + 2xy - 8xz + z²"
+                           FontStyle="Italic"
+                           Foreground="#555"/>
+            </StackPanel>
+        </Border>
+        
+        <!-- Цитата из книги -->
+        <Border BorderBrush="#ccc" BorderThickness="1" Padding="10" CornerRadius="5">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Цитата из книги" 
+                           FontWeight="Bold"
+                           FontSize="14"/>
+                
+                <TextBox x:Name="QuoteBox" 
+                         Text="«Жизнь приятна сама по себе, а не теми благами, до которых удастся дотянуться»"
+                         Height="60"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"/>
+                
+                <Grid ColumnDefinitions="*,*">
+                    <TextBox Grid.Column="0" 
+                             x:Name="BookTitleBox" 
+                             Text="Ночной дозор"
+                             Margin="0,0,5,0"/>
+                    
+                    <TextBox Grid.Column="1" 
+                             x:Name="AuthorBox" 
+                             Text="Сергей Лукьяненко"
+                             Margin="5,0,0,0"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+        
+        <!-- Статус -->
+        <Border Background="#f0f0f0" Padding="10" CornerRadius="5">
+            <TextBlock x:Name="StatusText" 
+                       Text="Готов к работе"
+                       Foreground="#666"/>
+        </Border>
+        
+        <!-- Кнопки -->
+        <Grid ColumnDefinitions="*,*,*" Margin="0,10,0,0">
+            <Button Grid.Column="0" 
+                    x:Name="CreateFirstButton"
+                    Content="Документ 1"
+                    Margin="0,0,5,0"
+                    Padding="10,5"/>
+            
+            <Button Grid.Column="1" 
+                    x:Name="CreateSecondButton"
+                    Content="Документ 2"
+                    Margin="5,0,5,0"
+                    Padding="10,5"/>
+            
+            <Button Grid.Column="2" 
+                    x:Name="CreateBothButton"
+                    Content="Оба документа"
+                    Margin="5,0,0,0"
+                    Padding="10,5"
+                    Background="#4CAF50"
+                    Foreground="White"/>
+        </Grid>
+        
+        <!-- Прогресс (невидимый по умолчанию) -->
+        <ProgressBar x:Name="ProgressBar" 
+                     IsIndeterminate="True"
+                     IsVisible="False"
+                     Height="20"/>
+    </StackPanel>
+</Window>
